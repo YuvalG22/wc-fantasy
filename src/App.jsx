@@ -217,8 +217,7 @@ function App() {
   }, []);
 
   const rounds = [...new Set(rows.map((row) => row.roundId))]
-    .sort((a, b) => a - b)
-    .slice(0, 8);
+    .sort((a, b) => a - b);
 
   const latestRoundId = rounds.at(-1);
   const activeRoundId = selectedRoundId ?? latestRoundId;
