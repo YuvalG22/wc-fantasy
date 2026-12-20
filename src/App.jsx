@@ -776,20 +776,22 @@ function App() {
                 ניקוד לפי מחזור
               </h2>
 
-              <div className="round-tabs mb-2 flex gap-1 overflow-x-auto pb-1">
-                {rounds.map((roundId) => (
-                  <button
-                    key={roundId}
-                    onClick={() => setSelectedRoundId(roundId)}
-                    className={`shrink-0 rounded-full px-3 py-1 text-xs font-bold ${
-                      activeRoundId === roundId
-                        ? "bg-blue-600 text-white"
-                        : "bg-slate-800 text-slate-300"
-                    }`}
-                  >
-                    מחזור {roundMap[roundId]}
-                  </button>
-                ))}
+              <div className="mb-2 flex">
+                <select
+                  aria-label="בחירת מחזור"
+                  className="round-selector"
+                  value={activeRoundId ?? ""}
+                  onChange={(event) => {
+                    setSelectedRoundId(Number(event.target.value));
+                    setTablePages((current) => ({ ...current, round: 0 }));
+                  }}
+                >
+                  {rounds.map((roundId) => (
+                    <option key={roundId} value={roundId}>
+                      מחזור {roundMap[roundId]}
+                    </option>
+                  ))}
+                </select>
               </div>
 
               <div className="overflow-hidden rounded-xl border border-slate-800 bg-slate-900 shadow-lg">
